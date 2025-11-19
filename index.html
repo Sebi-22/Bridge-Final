@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boring Vaccines - Banda de rock alternativo. Escucha nuestro nuevo álbum y descubre nuestras próximas fechas de tour.">
+    
+    <title>Boring Vaccines - Rock Band Official Website</title>
+    
+    <!-- Preconnect para mejorar performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header" role="banner">
+        <div class="container">
+            <nav class="main-nav" aria-label="Navegación principal">
+                <!-- Logo -->
+                <a href="index.html" class="logo" aria-label="Boring Vaccines - Inicio">
+                    <img src="assets/imagenes/logo-1 (1).png" alt="Boring Vaccines Logo" width="150" height="50">
+                </a>
+                
+                <!-- Menu de navegación -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                    <li><a href="about_us.html" class="nav-link">About Us</a></li>
+                    <li><a href="tour.html" class="nav-link">Tour</a></li>
+                    <li><a href="event.html" class="nav-link">Event</a></li>
+                    <li><a href="discography.html" class="nav-link">Discography</a></li>
+                    <li><a href="album.html" class="nav-link">Album</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <!-- Botón dark mode -->
+                <button id="toggle-dark-mode" 
+                        class="btn-dark-mode" 
+                        aria-label="Alternar modo oscuro"
+                        aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <!-- Botón hamburguesa para móvil -->
+                <button class="btn-menu-toggle hide-desktop" 
+                        aria-label="Abrir menú"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+        
+        <!-- ========== HERO SECTION ========== -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__background">
+                <img src="assets/imagenes/slider-img-1.jpg" alt="" role="presentation">
+            </div>
+            
+            <div class="hero__content">
+                <h1 id="hero-title" class="hero__title">
+                    <span class="hero__title-vertical">Boring Vaccines</span>
+                </h1>
+                
+                <div class="hero__cta">
+                    <h2 class="hero__subtitle">New Album Is Out</h2>
+                    <div class="app-badges">
+                        <a href="https://www.apple.com/itunes/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           aria-label="Descargar en App Store">
+                            <img src="assets/imagenes/slider-img-2.png" 
+                                 alt="Disponible en App Store" 
+                                 width="150" 
+                                 height="50">
+                        </a>
+                        <a href="https://play.google.com/store" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           aria-label="Descargar en Google Play">
+                            <img src="assets/imagenes/slider-img-3.png" 
+                                 alt="Disponible en Google Play" 
+                                 width="150" 
+                                 height="50">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== REPRODUCTOR DE AUDIO STICKY ========== -->
+        <aside class="audio-player" 
+               role="complementary" 
+               aria-label="Reproductor de audio">
+            <div class="audio-player__info">
+                <img src="assets//imagenes/album-16-150x150.jpg" 
+                     alt="Portada del álbum" 
+                     class="audio-player__cover"
+                     width="60"
+                     height="60">
+                <div class="audio-player__meta">
+                    <span class="audio-player__title" id="current-track-title">Black Hole Sun</span>
+                    <span class="audio-player__artist">Terrible</span>
+                </div>
+            </div>
+
+            <div class="audio-player__controls">
+                <button class="btn-player" 
+                        id="btn-prev" 
+                        aria-label="Canción anterior">
+                    <i class="fas fa-step-backward" aria-hidden="true"></i>
+                </button>
+                <button class="btn-player btn-player--primary" 
+                        id="btn-play-pause" 
+                        aria-label="Reproducir">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                </button>
+                <button class="btn-player" 
+                        id="btn-next" 
+                        aria-label="Siguiente canción">
+                    <i class="fas fa-step-forward" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="audio-player__progress">
+                <div class="progress-bar" 
+                     role="slider" 
+                     aria-label="Progreso de la canción"
+                     aria-valuemin="0" 
+                     aria-valuemax="100" 
+                     aria-valuenow="0"
+                     tabindex="0">
+                    <div class="progress-bar__fill" id="progress-fill"></div>
+                </div>
+                <span class="audio-player__time" id="current-time" aria-live="polite">0:00</span>
+                <span class="audio-player__separator">/</span>
+                <span class="audio-player__time" id="duration">0:00</span>
+            </div>
+
+            <div class="audio-player__volume">
+                <i class="fas fa-volume-up" aria-hidden="true"></i>
+                <input type="range" 
+                       class="volume-slider"
+                       id="volume-slider"
+                       min="0" 
+                       max="100" 
+                       value="100"
+                       aria-label="Control de volumen">
+            </div>
+        </aside>
+
+        <!-- ========== INFORMACIÓN DEL ÁLBUM ========== -->
+        <section class="album-showcase" aria-labelledby="album-title">
+            <div class="album-showcase__layout">
+                <!-- Portada -->
+                <div class="album-showcase__cover">
+                    <img src="assets/imagenes/album-17 .jpg" 
+                         alt="Portada del álbum The Knowing" 
+                         width="400"
+                         height="400">
+                    
+                    <div class="album-showcase__info">
+                        <h2 id="album-title" class="album-showcase__title">The Knowing – 2018</h2>
+                        <p class="album-showcase__description">
+                            Alienum phaedrum torquatos nec eu, vis detraxit periculis ex, 
+                            nihil expetendis in mei. Mei an pericula eu.
+                        </p>
+                        <div class="app-badges">
+                            <a href="https://www.apple.com/itunes/" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                                <img src="assets/imagenes/slider-img-2.png" 
+                                     alt="Disponible en iTunes" 
+                                     width="150" 
+                                     height="50">
+                            </a>
+                            <a href="https://play.google.com/store" 
+                               target="_blank" 
+                               rel="noopener noreferrer">
+                                <img src="assets/imagenes/slider-img-3.png" 
+                                     alt="Disponible en Google Play" 
+                                     width="150" 
+                                     height="50">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tracklist -->
+                <div class="album-showcase__tracklist">
+                    <h3 class="sr-only">Lista de canciones</h3>
+                    <ol class="tracklist">
+                        <li class="tracklist__item">
+                            <button class="tracklist__title" 
+                                    data-track="assets/audio/track1.mp3"
+                                    aria-label="Reproducir Black Hole Sun">
+                                1. Black Hole Sun
+                            </button>
+                            <div class="tracklist__actions">
+                                <span class="tracklist__duration">0:32</span>
+                                <button class="btn-icon btn-play" 
+                                        aria-label="Reproducir">
+                                    <i class="fas fa-play" aria-hidden="true"></i>
+                                </button>
+                                <button class="btn-icon btn-pause" 
+                                        aria-label="Pausar"
+                                        hidden>
+                                    <i class="fas fa-pause" aria-hidden="true"></i>
+                                </button>
+                                <button class="btn-icon btn-video" 
+                                        data-video="https://player.vimeo.com/video/33730560"
+                                        aria-label="Ver video">
+                                    <i class="fas fa-video" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </li>
+                        <!-- Repetir para cada track -->
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN CON TÍTULO REUTILIZABLE ========== -->
+        <section class="section" aria-labelledby="listen-title">
+            <div class="container">
+                <h2 id="listen-title" class="section-title">Listen To Our New Album</h2>
+                <p class="section-description">
+                    Alienum phaedrum torquatos nec eu, vis detraxit periculis exnihil. 
+                    expetendis in mei. Mei an pericula euripidis, hinc partem ei est.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== GALERÍA DE IMÁGENES ========== -->
+        <section class="photo-gallery" aria-labelledby="gallery-title">
+            <h2 id="gallery-title" class="sr-only">Galería de fotos</h2>
+            <div class="photo-gallery__grid" id="gallery-container">
+                <!-- Generado dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- ========== FECHAS DE TOUR ========== -->
+        <section class="section" aria-labelledby="tour-title">
+            <div class="container">
+                <h2 id="tour-title" class="section-title">Upcoming Tour Dates</h2>
+                
+                <ul class="event-list" id="event-list">
+                    <li class="event-item">
+                        <div class="event-date">
+                            <span class="event-date__number">10</span>
+                            <div class="event-date__meta">
+                                <span>Jun</span>
+                                <span>Sun</span>
+                            </div>
+                        </div>
+                        <div class="event-info">
+                            <a href="event.html" class="event-info__link">
+                                Gärdet Open Air Stockholm – Sweden
+                            </a>
+                        </div>
+                        <a href="#" class="event-buy">Buy Tickets</a>
+                    </li>
+                    <!-- Más eventos -->
+                </ul>
+                
+                <div class="text-center">
+                    <button class="btn btn-primary" id="view-all-events">View All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== BLOG POSTS ========== -->
+        <section class="section" aria-labelledby="blog-title">
+            <div class="container">
+                <h2 id="blog-title" class="section-title">Latest Blog Posts</h2>
+                <p class="section-description">
+                    Alienum phaedrum torquatos nec eu, vis detraxit periculis exnihil.
+                </p>
+                
+                <div class="blog-grid" id="blog-posts">
+                    <!-- Generado dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VIDEO SECTION ========== -->
+        <section class="video-hero" aria-labelledby="video-title">
+            <h2 id="video-title" class="sr-only">Featured Video</h2>
+            <img src="assets/imagenes/h1-img-7.jpg" 
+                 alt="" 
+                 class="video-hero__bg"
+                 role="presentation">
+            <div class="video-hero__overlay"></div>
+            <button class="video-hero__play" 
+                    id="open-video"
+                    aria-label="Reproducir video destacado">
+                <i class="fas fa-play-circle" aria-hidden="true"></i>
+            </button>
+        </section>
+
+        <!-- ========== DISCOGRAFÍA ========== -->
+        <section class="section" aria-labelledby="discography-title">
+            <div class="container">
+                <h2 id="discography-title" class="section-title">Our Discography</h2>
+                <p class="section-description">
+                    Alienum phaedrum torquatos nec eu, vis detraxit periculis exnihil.
+                </p>
+                
+                <div class="albums-grid" id="albums-container">
+                    <!-- Generado dinámicamente -->
+                </div>
+                
+                <div class="text-center">
+                    <button class="btn btn-primary" id="show-more-albums">Show More</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Columna 1: Info -->
+                <div class="footer-col">
+                    <h2 class="footer-title">Bridge</h2>
+                    <p class="footer-text">
+                        Alienum phaedrum torquatos nec eu, vis detraxitssa periculiser ex, 
+                        nihil expetendis in mei eis an pericula es aperiri.
+                    </p>
+                    <ul class="social-links" aria-label="Redes sociales">
+                        <li>
+                            <a href="https://facebook.com" 
+                               class="social-links__link"
+                               aria-label="Facebook"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com" 
+                               class="social-links__link"
+                               aria-label="Twitter"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                            </a>
+                    </ul>
+                    <li>
+                            <a href="https://instagram.com" 
+                               class="social-links__link"
+                               aria-label="Instagram"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                            </a>
+                    </li>
+                    <li>
+                            <a href="https://youtube.com" 
+                               class="social-links__link"
+                               aria-label="YouTube"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fab fa-youtube" aria-hidden="true"></i>
+                            </a>
+                    </li>
+                    <li>
+                            <a href="https://linkedin.com" 
+                               class="social-links__link"
+                               aria-label="LinkedIn"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                    </li>
+                    <li>
+                            <a href="https://pinterest.com" 
+                               class="social-links__link"
+                               aria-label="Pinterest"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                            </a>
+                    </li>
+                </div>
+
+                <!-- Columna 2: Contacto -->
+                <div class="footer-col">
+                    <h2 class="footer-title">Contact</h2>
+                    <address class="footer-contact">
+                        <p>
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <a href="tel:+1234567890">+(123) 456-7890</a>
+                        </p>
+                        <p>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:info@yoursite.com">info@yoursite.com</a>
+                        </p>
+                    </address>
+                </div>
+
+                <!-- Columna 3: Links -->
+                <div class="footer-col">
+                    <h2 class="footer-title">Useful Links</h2>
+                    <nav aria-label="Enlaces del pie de página">
+                        <ul class="footer-links">
+                            <li><a href="discography.html">Discography</a></li>
+                            <li><a href="tour.html">Tour Dates</a></li>
+                            <li><a href="about_us.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Columna 4: Instagram -->
+                <div class="footer-col">
+                    <h2 class="footer-title">Instagram</h2>
+                    <!-- Grid de Instagram -->
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Copyright Qode Interactive</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCROLL TO TOP ==================== -->
+    <button class="scroll-to-top" 
+            id="scroll-to-top"
+            aria-label="Volver arriba">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Modal de Video -->
+    <div class="modal" 
+         id="video-modal" 
+         role="dialog" 
+         aria-labelledby="video-modal-title"
+         aria-modal="true"
+         hidden>
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <button class="modal__close" 
+                    aria-label="Cerrar modal">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h2 id="video-modal-title" class="sr-only">Video player</h2>
+            <iframe id="video-frame" 
+                    src="" 
+                    frameborder="0" 
+                    allowfullscreen
+                    title="Video player"></iframe>
+        </div>
+    </div>
+    <!-- ==================== SCRIPTS ==================== -->
+    <audio id="audio-element" preload="metadata"></audio>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/audio-player.js"></script>
+    <script src="assets/js/gallery.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

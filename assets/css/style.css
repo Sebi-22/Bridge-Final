@@ -1,0 +1,573 @@
+/* ==========================================
+   COMPONENTES REUTILIZABLES
+   Estos componentes se usan en TODAS las páginas
+   para mantener consistencia visual y de código
+========================================== */
+/* ==========================================
+   1. TÍTULOS DE SECCIÓN
+========================================== */
+
+.section-title {
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 2.5rem); /* Responsive */
+    font-weight: 500;
+    color: var(--color-white);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-6);
+    text-transform: uppercase;
+}
+
+/* Línea decorativa debajo del título */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 3em;
+    height: 2px;
+    background: var(--color-white);
+    margin-top: var(--space-4);
+}
+
+/* Variante centrada */
+.section-title--center {
+    text-align: center;
+}
+
+.section-title--center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================
+   2. DESCRIPCIÓN DE SECCIÓN
+========================================== */
+
+.section-description {
+    color: var(--color-gray-300);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    max-width: 700px;
+    margin-bottom: var(--space-12);
+}
+
+.section-description--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* ==========================================
+   3. CONTENEDOR DE SECCIÓN
+========================================== */
+
+.section {
+    padding: var(--space-16) var(--space-4);
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding: var(--space-20) var(--space-8);
+    }
+}
+
+/* Variantes de fondo */
+.section--dark {
+    background-color: var(--color-gray-900);
+}
+
+.section--gray {
+    background-color: var(--color-gray-100);
+}
+
+/* ==========================================
+   4. BOTONES
+========================================== */
+
+/* Botón base */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    
+    padding: var(--space-4) var(--space-8);
+    
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    
+    cursor: pointer;
+    transition: all var(--transition-base);
+    
+    /* Eliminar estilos de botón por defecto */
+    background: none;
+    text-decoration: none;
+    
+    /* Accesibilidad */
+    user-select: none;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Botón primario (borde blanco) */
+.btn-primary {
+    color: var(--color-white);
+    border-color: var(--color-white);
+    background: transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+    color: var(--color-black);
+    background: var(--color-white);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+/* Botón secundario (relleno blanco) */
+.btn-secondary {
+    color: var(--color-black);
+    background: var(--color-white);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--color-gray-200);
+}
+
+/* Botón de acento/peligro */
+.btn-accent {
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.btn-accent:hover:not(:disabled) {
+    background: #cc0000;
+    border-color: #cc0000;
+}
+
+/* Tamaños de botones */
+.btn-sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.btn-lg {
+    padding: var(--space-6) var(--space-12);
+    font-size: var(--text-lg);
+}
+
+/* Botón de ancho completo */
+.btn-full {
+    width: 100%;
+}
+
+/* ==========================================
+   5. CARDS DE ÁLBUM
+========================================== */
+
+.album-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--color-gray-800);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+}
+
+.album-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow), 
+                filter var(--transition-base);
+}
+
+.album-card:hover .album-card__image {
+    transform: scale(1.05);
+    filter: brightness(0.4);
+}
+
+.album-card__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    
+    padding: var(--space-6) var(--space-4);
+    
+    color: var(--color-white);
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity var(--transition-base),
+                transform var(--transition-base);
+}
+
+.album-card:hover .album-card__content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.album-card__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+}
+
+.album-card__artist {
+    font-size: var(--text-base);
+    color: var(--color-gray-300);
+}
+
+/* ==========================================
+   6. GRID DE ÁLBUMES
+========================================== */
+
+.albums-grid {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+@media (min-width: 768px) {
+    .albums-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+/* ==========================================
+   7. ICONOS SOCIALES
+========================================== */
+
+.social-links {
+    display: flex;
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.social-links__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
+    width: 2.5rem;
+    height: 2.5rem;
+    
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-full);
+    
+    transition: all var(--transition-base);
+}
+
+.social-links__link:hover {
+    color: var(--color-black);
+    background: var(--color-white);
+    transform: scale(1.1);
+}
+
+.social-links__link:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   8. ITEMS DE FECHA/EVENTO
+========================================== */
+
+.event-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--color-gray-700);
+}
+
+.event-item:last-child {
+    border-bottom: none;
+}
+
+/* Bloque de fecha */
+.event-date {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 120px;
+}
+
+.event-date__number {
+    font-size: var(--text-5xl);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+}
+
+.event-date__meta {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-sm);
+    color: var(--color-gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Información del evento */
+.event-info {
+    flex: 1;
+    color: var(--color-white);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.event-info__link {
+    transition: color var(--transition-base);
+}
+
+.event-info__link:hover {
+    color: var(--color-gray-400);
+}
+
+/* Botón de compra */
+.event-buy {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-white);
+    text-decoration: underline;
+    white-space: nowrap;
+    transition: color var(--transition-base);
+}
+
+.event-buy:hover {
+    color: var(--color-gray-400);
+}
+
+/* Versión responsive */
+@media (max-width: 767px) {
+    .event-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+    
+    .event-date__number {
+        font-size: var(--text-4xl);
+    }
+    
+    .event-buy {
+        width: 100%;
+        text-align: center;
+        padding: var(--space-3) var(--space-6);
+        border: 2px solid var(--color-white);
+        text-decoration: none;
+    }
+}
+
+/* ==========================================
+   9. CARDS DE BLOG POST
+========================================== */
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card__image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-gray-800);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+}
+
+.blog-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.blog-card__image-wrapper:hover .blog-card__image {
+    transform: scale(1.05);
+}
+
+.blog-card__title {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-white);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: var(--space-2);
+    
+    transition: color var(--transition-base);
+}
+
+.blog-card:hover .blog-card__title {
+    color: var(--color-gray-400);
+}
+
+.blog-card__date {
+    font-size: var(--text-base);
+    color: var(--color-gray-400);
+}
+
+/* ==========================================
+   10. INPUTS Y FORMULARIOS
+========================================== */
+
+.form-group {
+    margin-bottom: var(--space-6);
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: var(--space-2);
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: var(--space-4);
+    
+    font-family: var(--font-main);
+    font-size: var(--text-base);
+    
+    color: var(--color-white);
+    background: transparent;
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-sm);
+    
+    transition: border-color var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-gray-400);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.form-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-error {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+}
+
+.form-input.is-invalid,
+.form-textarea.is-invalid {
+    border-color: var(--color-accent);
+}
+
+/* ==========================================
+   11. SCROLL TO TOP BUTTON
+========================================== */
+
+.scroll-to-top {
+    position: fixed;
+    bottom: var(--space-8);
+    right: var(--space-8);
+    z-index: var(--z-fixed);
+    
+    display: none; /* Mostrar con JS */
+    align-items: center;
+    justify-content: center;
+    
+    width: 3rem;
+    height: 3rem;
+    
+    font-size: var(--text-2xl);
+    color: var(--color-white);
+    
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-full);
+    
+    box-shadow: var(--shadow-lg);
+    
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.scroll-to-top:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+.scroll-to-top.is-visible {
+    display: flex;
+}
+
+/* ==========================================
+   12. LOADING SKELETON (Opcional)
+========================================== */
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-gray-700) 25%,
+        var(--color-gray-600) 50%,
+        var(--color-gray-700) 75%
+    );
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton--title {
+    width: 60%;
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+}
+
+.skeleton--text {
+    width: 100%;
+    height: 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-2);
+}
+
+.skeleton--image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+}
